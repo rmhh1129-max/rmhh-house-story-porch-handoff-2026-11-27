@@ -25,13 +25,14 @@ export const appRouter = router({
         z.object({
           name: z.string().min(1).max(120),
           email: z.string().email().max(320),
-          message: z.string().min(1).max(4000),
+          phone: z.string().min(1).max(40),
+          message: z.string().min(1).max(5000).refine(value => value.trim().split(/\s+/).filter(Boolean).length <= 500, "Message must be 500 words or fewer"),
         })
       )
       .mutation(async ({ input }) => {
         await notifyOwner({
           title: `RMHH PRIVATE SIGNAL: ${input.name}`,
-          content: `${input.name} <${input.email}>\n\n${input.message}`,
+          content: `${input.name} <${input.email}>\nPhone: ${input.phone}\n\n${input.message}`,
         });
         return { success: true } as const;
       }),
