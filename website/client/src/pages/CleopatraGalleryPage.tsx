@@ -9,6 +9,8 @@ const photographs = [
   "/cleo-collage/08-wagon.jpg",
 ];
 
+const silentClip = "/cleo-collage/09-cleopatra-clip.mp4";
+
 export default function CleopatraGalleryPage() {
   return (
     <main className="rmhh-cleopatra-gallery" aria-label="Cleopatra">
@@ -16,6 +18,15 @@ export default function CleopatraGalleryPage() {
         {photographs.map((src, index) => (
           <img key={src} className={`rmhh-cleopatra-image image-${index + 1}`} src={src} alt="" />
         ))}
+        <video
+          className="rmhh-cleopatra-image image-9"
+          src={silentClip}
+          autoPlay
+          loop
+          muted
+          playsInline
+          aria-label="Cleopatra"
+        />
       </div>
     </main>
   );
