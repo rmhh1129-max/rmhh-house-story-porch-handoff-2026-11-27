@@ -6,10 +6,10 @@ import { SiteLayout } from "@/components/SiteLayout";
 import { trpc } from "@/lib/trpc";
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
   const sendMessage = trpc.contact.send.useMutation({
     onSuccess: () => {
-      setForm({ name: "", email: "", message: "" });
+      setForm({ name: "", email: "", phone: "", message: "" });
       toast("Message routed safely. The signal has been received.");
     },
     onError: error => toast.error(error.message || "The signal could not be routed. Try again."),
@@ -28,7 +28,7 @@ export default function Contact() {
             className="rmhh-contact-form"
             onSubmit={event => {
               event.preventDefault();
-              sendMessage.mutate({ name: form.name.trim(), email: form.email.trim(), message: form.message.trim() });
+              sendMessage.mutate({ name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim(), message: form.message.trim() });
             }}
           >
             <Send size={21} />
@@ -36,7 +36,8 @@ export default function Contact() {
             <p>Your reply address is used only to route a response through the protected owner-notification channel.</p>
             <input required maxLength={120} placeholder="Your name" value={form.name} onChange={update("name")} />
             <input required type="email" maxLength={320} placeholder="Your reply email" value={form.email} onChange={update("email")} />
-            <textarea required maxLength={4000} rows={7} placeholder="Your message" value={form.message} onChange={update("message")} />
+            <input required type="tel" maxLength={40} placeholder="Your phone number" value={form.phone} onChange={update("phone")} />
+            <textarea required maxLength={5000} rows={7} placeholder="Your message (500 words maximum)" value={form.message} onChange={update("message")} />
             <button type="submit" disabled={sendMessage.isPending} className="button button-dark">
               {sendMessage.isPending ? "Routing…" : "Route the message"} <ArrowUpRight size={15} />
             </button>

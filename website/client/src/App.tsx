@@ -13,10 +13,18 @@ import Sessions from "./pages/Sessions";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import OriginalHome from "./pages/OriginalHome";
+import StoryVideo from "./pages/StoryVideo";
+import ReadingPageTwo from "./pages/ReadingPageTwo";
+import ReadingPageThree from "./pages/ReadingPageThree";
+import CleopatraGalleryPage from "./pages/CleopatraGalleryPage";
 
 function Router() {
   return <Switch>
     <Route path="/" component={PublicHome} />
+    <Route path="/story" component={StoryVideo} />
+    <Route path="/page-two" component={ReadingPageTwo} />
+    <Route path="/page-three" component={ReadingPageThree} />
+    <Route path="/page-four" component={CleopatraGalleryPage} />
     <Route path="/original" component={OriginalHome} />
     <Route path="/books" component={Books} />
     <Route path="/engines" component={Engines} />
