@@ -7,15 +7,17 @@ type ReadingPageProps = {
   eyebrow: string;
   chapters: ReadingChapter[];
   showBack?: boolean;
+  backHref?: string;
+  backLabel?: string;
   nextLabel?: string;
   nextHref?: string;
 };
 
-export default function ReadingPage({ bookTitle, eyebrow, chapters, showBack = true, nextLabel, nextHref }: ReadingPageProps) {
+export default function ReadingPage({ bookTitle, eyebrow, chapters, showBack = false, backHref = "/", backLabel = "Back", nextLabel, nextHref }: ReadingPageProps) {
   return (
     <main className="rmhh-reading-page">
       <header className="rmhh-reading-header">
-        {showBack ? <Link className="rmhh-reading-back" href="/" aria-label="Back to the front page"><ArrowLeft size={16} /> Back</Link> : <span />}
+        {showBack ? <Link className="rmhh-reading-back" href={backHref} aria-label={backLabel}><ArrowLeft size={16} /> {backLabel}</Link> : <span />}
         {nextLabel && nextHref ? <Link className="rmhh-reading-next" href={nextHref}>{nextLabel} <ArrowRight size={16} /></Link> : null}
       </header>
       <article className="rmhh-reading-article">
@@ -29,7 +31,7 @@ export default function ReadingPage({ bookTitle, eyebrow, chapters, showBack = t
           </section>
         ))}
         <footer className="rmhh-reading-footer">
-          {showBack ? <Link className="rmhh-reading-back rmhh-reading-footer-link" href="/"><ArrowLeft size={16} /> Back to the front page</Link> : <span />}
+          {showBack ? <Link className="rmhh-reading-back rmhh-reading-footer-link" href={backHref}><ArrowLeft size={16} /> {backLabel}</Link> : <span />}
           {nextLabel && nextHref ? <Link className="rmhh-reading-next" href={nextHref}>{nextLabel} <ArrowRight size={16} /></Link> : null}
         </footer>
       </article>
