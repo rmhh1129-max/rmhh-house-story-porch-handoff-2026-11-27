@@ -16,7 +16,7 @@ import OriginalHome from "./pages/OriginalHome";
 import StoryVideo from "./pages/StoryVideo";
 import ReadingPageTwo from "./pages/ReadingPageTwo";
 import ReadingPageThree from "./pages/ReadingPageThree";
-import ReadingContactPage from "./pages/ReadingContactPage";
+import CleopatraGalleryPage from "./pages/CleopatraGalleryPage";
 
 function Router() {
   return <Switch>
@@ -24,7 +24,7 @@ function Router() {
     <Route path="/story" component={StoryVideo} />
     <Route path="/page-two" component={ReadingPageTwo} />
     <Route path="/page-three" component={ReadingPageThree} />
-    <Route path="/page-four" component={ReadingContactPage} />
+    <Route path="/page-four" component={CleopatraGalleryPage} />
     <Route path="/original" component={OriginalHome} />
     <Route path="/books" component={Books} />
     <Route path="/engines" component={Engines} />
