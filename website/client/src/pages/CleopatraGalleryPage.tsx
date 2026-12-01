@@ -18,15 +18,17 @@ export default function CleopatraGalleryPage() {
         {photographs.map((src, index) => (
           <img key={src} className={`rmhh-cleopatra-image image-${index + 1}`} src={src} alt="" />
         ))}
-        <video
-          className="rmhh-cleopatra-image image-9"
-          src={silentClip}
-          autoPlay
-          loop
-          muted
-          playsInline
-          aria-label="Cleopatra"
-        />
+        <div className="rmhh-cleopatra-video-frame image-9">
+          <video
+            className="rmhh-cleopatra-image"
+            src={silentClip}
+            autoPlay
+            loop
+            muted
+            playsInline
+            aria-label="Cleopatra"
+          />
+        </div>
       </div>
     </main>
   );
