@@ -162,3 +162,31 @@ button, label { cursor:pointer; }
 .rmhh-private-contact-form label { color:#563b62; font:700 .72rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.1em; text-transform:uppercase }
 .rmhh-inquiry-count { color:#6e6371; font:600 .7rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; text-align:right }
 .rmhh-inquiry-count.is-too-long { color:#a04472 }
+
+/* Mobile and corner-navigation refinement */
+.rmhh-reading-header { min-height:72px; }
+.rmhh-reading-header > span { flex:1; }
+.rmhh-reading-footer { min-height:72px; align-items:center; }
+.rmhh-reading-footer > span { flex:1; }
+.rmhh-contact-page .rmhh-reading-header { width:min(1120px,100%); }
+.rmhh-contact-footer { display:flex; align-items:center; min-height:72px; }
+@media (max-width: 640px) {
+  .rmhh-reading-header { width:calc(100% - 28px); min-height:60px; padding:16px 0; }
+  .rmhh-reading-back, .rmhh-reading-next { max-width:48%; font-size:.62rem; letter-spacing:.08em; white-space:nowrap; }
+  .rmhh-reading-article { width:calc(100% - 28px); padding:4vh 0 8vh; }
+  .rmhh-reading-article h1 { font-size:clamp(2.65rem,14vw,4.4rem); overflow-wrap:anywhere; }
+  .rmhh-reading-note { margin:22px 0 48px; font-size:.98rem; }
+  .rmhh-reading-chapter { margin-bottom:48px; padding-top:22px; }
+  .rmhh-reading-chapter h2 { font-size:1rem; line-height:1.35; overflow-wrap:anywhere; }
+  .rmhh-reading-chapter p { font-size:1.06rem; line-height:1.68; }
+  .rmhh-reading-footer { min-height:60px; align-items:center; flex-direction:row; padding-top:18px; }
+  .rmhh-reading-footer > span { flex:1; }
+  .rmhh-contact-page { padding:0 14px 18px; }
+  .rmhh-contact-page .rmhh-reading-header { width:100%; }
+  .rmhh-contact-card { width:100%; margin:10vh auto 0; padding:24px 20px; }
+  .rmhh-contact-card h1 { font-size:clamp(2.65rem,14vw,4.4rem); }
+  .rmhh-contact-footer { width:100%; min-height:60px; margin-top:18px; padding-bottom:10px; }
+  .rmhh-video-modal { padding:10px; }
+  .rmhh-video-panel { width:100%; padding:6px; }
+  .rmhh-video-panel video { width:100%; max-height:calc(100svh - 32px); object-fit:contain; }
+}
