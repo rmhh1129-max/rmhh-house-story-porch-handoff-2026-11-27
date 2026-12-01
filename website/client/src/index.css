@@ -158,3 +158,4 @@ button, label { cursor:pointer; }
 .rmhh-private-contact-submit:disabled { opacity:.6; cursor:wait }
 .rmhh-video-panel video { max-height:86svh; object-fit:contain }
 @media(max-width:640px){.rmhh-reading-header,.rmhh-reading-article{width:min(100% - 28px,800px)}.rmhh-reading-article{padding-top:4vh}.rmhh-reading-footer{align-items:flex-start;flex-direction:column}.rmhh-contact-page{padding:18px 14px}.rmhh-contact-card{margin-top:15vh}}
+.rmhh-contact-footer { width:min(640px,calc(100% - 40px)); margin:32px auto 0; padding-bottom:40px }

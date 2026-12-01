@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Mail, Send } from "lucide-react";
+import { ArrowLeft, Mail, Send } from "lucide-react";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
+import { Link } from "wouter";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -17,6 +18,10 @@ export default function Contact() {
 
   return (
     <main className="rmhh-contact-page">
+      <header className="rmhh-reading-header">
+        <Link className="rmhh-reading-back" href="/thread-builder" aria-label="ThreadBuilder"><ArrowLeft size={16} /> ThreadBuilder</Link>
+        <span />
+      </header>
       <section className="rmhh-contact-card" aria-labelledby="contact-title">
         <Mail size={22} />
         <p className="rmhh-reading-eyebrow">RMHH / PRIVATE CONTACT</p>
@@ -29,6 +34,9 @@ export default function Contact() {
           <button type="submit" disabled={sendMessage.isPending} className="rmhh-private-contact-submit"><Send size={16} /> {sendMessage.isPending ? "Sending…" : "Send privately"}</button>
         </form>
       </section>
+      <footer className="rmhh-contact-footer">
+        <Link className="rmhh-reading-back" href="/thread-builder" aria-label="ThreadBuilder"><ArrowLeft size={16} /> ThreadBuilder</Link>
+      </footer>
     </main>
   );
 }
