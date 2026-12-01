@@ -4,27 +4,17 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
 import PublicHome from "./pages/PublicHome";
-import Books from "./pages/Books";
-import Engines from "./pages/Engines";
-import Archive from "./pages/Archive";
-import Sessions from "./pages/Sessions";
-import About from "./pages/About";
+import Weaver from "./pages/Weaver";
+import ThreadBuilder from "./pages/ThreadBuilder";
 import Contact from "./pages/Contact";
-import OriginalHome from "./pages/OriginalHome";
 
 function Router() {
   return <Switch>
     <Route path="/" component={PublicHome} />
-    <Route path="/original" component={OriginalHome} />
-    <Route path="/books" component={Books} />
-    <Route path="/engines" component={Engines} />
-    <Route path="/archive" component={Archive} />
-    <Route path="/sessions" component={Sessions} />
-    <Route path="/about" component={About} />
+    <Route path="/weaver" component={Weaver} />
+    <Route path="/thread-builder" component={ThreadBuilder} />
     <Route path="/contact" component={Contact} />
-    <Route path="/workbench" component={Home} />
     <Route path="/404" component={NotFound} />
     <Route component={NotFound} />
   </Switch>;

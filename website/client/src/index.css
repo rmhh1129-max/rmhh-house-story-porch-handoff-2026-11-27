@@ -132,3 +132,26 @@ button, label { cursor:pointer; }
 
 /* Artwork-first correction: the supplied front page is the landing experience. */
 .rmhh-landing-art{z-index:-1;object-position:center center}.rmhh-landing-shade{background:transparent}.rmhh-landing-card{z-index:0;opacity:.16;mix-blend-mode:screen}.rmhh-landing-nav{justify-content:flex-end;min-height:72px}.rmhh-landing-contact{display:grid;width:38px;height:38px;place-items:center;border:1px solid rgba(247,240,228,.42);border-radius:999px;background:rgba(5,12,18,.22);color:#f7f0e4}.rmhh-landing-contact:hover,.rmhh-landing-contact:focus-visible{background:rgba(229,184,78,.82);color:#201809}.rmhh-story-hotspot{top:36%;left:0;width:100%;height:64%;clip-path:none;background:transparent}.rmhh-story-hotspot:hover{background:rgba(229,184,78,.035)}.rmhh-post-story-credits{padding:24px 18px 10px;background:#071017}.rmhh-post-story-credits .rmhh-credits-label{margin:0 0 14px}.rmhh-post-story-credits .rmhh-credit-grid{margin-top:0;grid-template-columns:repeat(4,1fr)}.rmhh-post-story-credits .rmhh-credit{min-height:105px;padding:16px}.rmhh-post-story-credits .rmhh-credit span{font-size:.78rem}@media(max-width:720px){.rmhh-post-story-credits .rmhh-credit-grid{grid-template-columns:1fr 1fr}}
+
+
+/* RMHH four-page reading flow */
+.rmhh-reading-page,
+.rmhh-contact-page { min-height:100svh; background:#f4f0e6; color:#29242d; font-family:Georgia,"Times New Roman",serif }
+.rmhh-reading-header { display:flex; align-items:center; justify-content:space-between; width:min(1120px,calc(100% - 40px)); margin:0 auto; padding:24px 0 }
+.rmhh-reading-back,.rmhh-reading-next { display:inline-flex; align-items:center; gap:8px; color:#563b62; font:700 .72rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.12em; text-decoration:none; text-transform:uppercase }
+.rmhh-reading-back:hover,.rmhh-reading-next:hover,.rmhh-contact-email:hover { color:#a04472 }
+.rmhh-reading-article { width:min(800px,calc(100% - 40px)); margin:0 auto; padding:6vh 0 10vh }
+.rmhh-reading-eyebrow { margin:0 0 18px; color:#a04472; font:700 .72rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.18em; text-transform:uppercase }
+.rmhh-reading-article h1,.rmhh-contact-card h1 { margin:0; color:#3d2948; font-size:clamp(2.8rem,7vw,6.5rem); line-height:.94; letter-spacing:-.05em }
+.rmhh-reading-note { max-width:620px; margin:28px 0 72px; color:#6e6371; font-size:1.05rem; line-height:1.65 }
+.rmhh-reading-chapter { margin:0 0 64px; padding-top:30px; border-top:1px solid rgba(86,59,98,.22) }
+.rmhh-reading-chapter h2 { margin:0 0 24px; color:#7d3f68; font:800 clamp(1.2rem,2vw,1.65rem)/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.02em }
+.rmhh-reading-chapter p { margin:0 0 22px; color:#382f3b; font-size:clamp(1.08rem,1.8vw,1.28rem); line-height:1.75 }
+.rmhh-reading-footer { display:flex; justify-content:space-between; gap:20px; padding-top:28px; border-top:1px solid rgba(86,59,98,.22) }
+.rmhh-contact-page { padding:24px max(20px,calc((100% - 800px)/2)) }
+.rmhh-contact-card { max-width:640px; margin:18vh auto 0; padding:clamp(28px,6vw,64px); border:1px solid rgba(86,59,98,.22); background:rgba(255,252,244,.65); box-shadow:0 24px 70px rgba(86,59,98,.09) }
+.rmhh-contact-card>svg { margin-bottom:28px; color:#a04472 }
+.rmhh-contact-card p:not(.rmhh-reading-eyebrow) { margin:28px 0 16px; color:#5c5260; font-size:1.15rem; line-height:1.6 }
+.rmhh-contact-email { color:#7d3f68; font:700 clamp(1.15rem,3vw,1.7rem)/1.3 ui-monospace,SFMono-Regular,Menlo,monospace }
+.rmhh-video-panel video { max-height:86svh; object-fit:contain }
+@media(max-width:640px){.rmhh-reading-header,.rmhh-reading-article{width:min(100% - 28px,800px)}.rmhh-reading-article{padding-top:4vh}.rmhh-reading-footer{align-items:flex-start;flex-direction:column}.rmhh-contact-page{padding:18px 14px}.rmhh-contact-card{margin-top:15vh}}
