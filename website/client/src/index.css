@@ -159,3 +159,6 @@ button, label { cursor:pointer; }
 .rmhh-video-panel video { max-height:86svh; object-fit:contain }
 @media(max-width:640px){.rmhh-reading-header,.rmhh-reading-article{width:min(100% - 28px,800px)}.rmhh-reading-article{padding-top:4vh}.rmhh-reading-footer{align-items:flex-start;flex-direction:column}.rmhh-contact-page{padding:18px 14px}.rmhh-contact-card{margin-top:15vh}}
 .rmhh-contact-footer { width:min(640px,calc(100% - 40px)); margin:32px auto 0; padding-bottom:40px }
+.rmhh-private-contact-form label { color:#563b62; font:700 .72rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.1em; text-transform:uppercase }
+.rmhh-inquiry-count { color:#6e6371; font:600 .7rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; text-align:right }
+.rmhh-inquiry-count.is-too-long { color:#a04472 }

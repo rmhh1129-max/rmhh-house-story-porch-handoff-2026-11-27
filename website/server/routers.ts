@@ -25,7 +25,7 @@ export const appRouter = router({
         z.object({
           name: z.string().min(1).max(120),
           email: z.string().email().max(320),
-          message: z.string().min(1).max(4000),
+          message: z.string().min(1).max(12000).refine(value => value.trim().split(/\s+/).filter(Boolean).length <= 500, "Inquiry must be 500 words or fewer"),
         })
       )
       .mutation(async ({ input }) => {

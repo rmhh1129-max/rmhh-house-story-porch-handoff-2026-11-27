@@ -1,11 +1,15 @@
-import { useState } from "react";
-import { ArrowLeft, Mail, Send } from "lucide-react";
+import { useMemo, useState } from "react";
+import { ArrowLeft, Send } from "lucide-react";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
 import { Link } from "wouter";
 
+const MAX_INQUIRY_WORDS = 500;
+
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const inquiryWords = useMemo(() => form.message.trim() ? form.message.trim().split(/\s+/).length : 0, [form.message]);
+  const inquiryTooLong = inquiryWords > MAX_INQUIRY_WORDS;
   const sendMessage = trpc.contact.send.useMutation({
     onSuccess: () => {
       setForm({ name: "", email: "", message: "" });
@@ -23,15 +27,16 @@ export default function Contact() {
         <span />
       </header>
       <section className="rmhh-contact-card" aria-labelledby="contact-title">
-        <Mail size={22} />
-        <p className="rmhh-reading-eyebrow">RMHH / PRIVATE CONTACT</p>
-        <h1 id="contact-title">The door is open.</h1>
-        <p>Send a message here. Your contact details stay in the private notification path and are not published on the page.</p>
+        <h1 id="contact-title">Contact</h1>
         <form className="rmhh-private-contact-form" onSubmit={event => { event.preventDefault(); sendMessage.mutate({ name: form.name.trim(), email: form.email.trim(), message: form.message.trim() }); }}>
-          <input required maxLength={120} placeholder="Your name" value={form.name} onChange={update("name")} />
-          <input required type="email" maxLength={320} placeholder="Your reply email" value={form.email} onChange={update("email")} />
-          <textarea required maxLength={4000} rows={7} placeholder="Your message" value={form.message} onChange={update("message")} />
-          <button type="submit" disabled={sendMessage.isPending} className="rmhh-private-contact-submit"><Send size={16} /> {sendMessage.isPending ? "Sending…" : "Send privately"}</button>
+          <label htmlFor="contact-name">Name</label>
+          <input id="contact-name" required maxLength={120} value={form.name} onChange={update("name")} />
+          <label htmlFor="contact-information">Contact information</label>
+          <input id="contact-information" required type="email" maxLength={320} placeholder="Email address" value={form.email} onChange={update("email")} />
+          <label htmlFor="contact-inquiry">Inquiry</label>
+          <textarea id="contact-inquiry" required maxLength={12000} rows={9} value={form.message} onChange={update("message")} />
+          <span className={`rmhh-inquiry-count${inquiryTooLong ? " is-too-long" : ""}`}>{inquiryWords}/{MAX_INQUIRY_WORDS} words</span>
+          <button type="submit" disabled={sendMessage.isPending || inquiryTooLong} className="rmhh-private-contact-submit"><Send size={16} /> {sendMessage.isPending ? "Sending…" : "Send"}</button>
         </form>
       </section>
       <footer className="rmhh-contact-footer">
