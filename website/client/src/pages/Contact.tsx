@@ -1,14 +1,33 @@
-import { Mail } from "lucide-react";
+import { useState } from "react";
+import { Mail, Send } from "lucide-react";
+import { toast } from "sonner";
+import { trpc } from "@/lib/trpc";
 
 export default function Contact() {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const sendMessage = trpc.contact.send.useMutation({
+    onSuccess: () => {
+      setForm({ name: "", email: "", message: "" });
+      toast("Message received privately.");
+    },
+    onError: error => toast.error(error.message || "The message could not be sent. Try again."),
+  });
+  const update = (field: keyof typeof form) => (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setForm(current => ({ ...current, [field]: event.target.value }));
+
   return (
     <main className="rmhh-contact-page">
       <section className="rmhh-contact-card" aria-labelledby="contact-title">
         <Mail size={22} />
-        <p className="rmhh-reading-eyebrow">RMHH / CONTACT</p>
+        <p className="rmhh-reading-eyebrow">RMHH / PRIVATE CONTACT</p>
         <h1 id="contact-title">The door is open.</h1>
-        <p>For questions, corrections, or a conversation about the work:</p>
-        <a className="rmhh-contact-email" href="mailto:rmhh1129@gmail.com">rmhh1129@gmail.com</a>
+        <p>Send a message here. Your contact details stay in the private notification path and are not published on the page.</p>
+        <form className="rmhh-private-contact-form" onSubmit={event => { event.preventDefault(); sendMessage.mutate({ name: form.name.trim(), email: form.email.trim(), message: form.message.trim() }); }}>
+          <input required maxLength={120} placeholder="Your name" value={form.name} onChange={update("name")} />
+          <input required type="email" maxLength={320} placeholder="Your reply email" value={form.email} onChange={update("email")} />
+          <textarea required maxLength={4000} rows={7} placeholder="Your message" value={form.message} onChange={update("message")} />
+          <button type="submit" disabled={sendMessage.isPending} className="rmhh-private-contact-submit"><Send size={16} /> {sendMessage.isPending ? "Sending…" : "Send privately"}</button>
+        </form>
       </section>
     </main>
   );
