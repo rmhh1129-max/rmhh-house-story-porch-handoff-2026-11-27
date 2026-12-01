@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import shlex
 import subprocess
 import sys
@@ -20,6 +19,7 @@ WEBSITE = ROOT / "website"
 MANIFEST = WEBSITE / "client/public/manus-routes.json"
 PROTECTED_BRANCHES = {"main", "master", "1-duck"}
 TRAILER = "Co-authored-by: Manus <dev-agent@manus.ai>"
+EXPECTED_REPOSITORY = "rmhh-house-story-porch-handoff-2026-11-27"
 
 
 def run(command: list[str], *, cwd: Path = ROOT, dry_run: bool = False) -> None:
@@ -35,6 +35,22 @@ def output(command: list[str], *, cwd: Path = ROOT) -> str:
 
 def current_branch() -> str:
     return output(["git", "branch", "--show-current"])
+
+
+def remote_url(remote: str = "origin") -> str:
+    return output(["git", "remote", "get-url", remote])
+
+
+def verify_github_remote(remote: str = "origin") -> str:
+    url = remote_url(remote)
+    if "github.com" not in url:
+        raise SystemExit(f"Refusing non-GitHub remote: {url}")
+    if EXPECTED_REPOSITORY not in url:
+        raise SystemExit(
+            f"Refusing unexpected repository URL: {url}\n"
+            f"Expected repository name: {EXPECTED_REPOSITORY}"
+        )
+    return url
 
 
 def ensure_safe_branch() -> str:
@@ -82,8 +98,9 @@ def commit(message: str, dry_run: bool = False) -> None:
     )
 
 
-def push(branch: str | None = None, dry_run: bool = False) -> None:
+def push(branch: str | None = None, remote: str = "origin", dry_run: bool = False) -> None:
     active = ensure_safe_branch()
+    verify_github_remote(remote)
     target = branch or active
     if target in PROTECTED_BRANCHES:
         raise SystemExit(f"Refusing to push protected branch '{target}'.")
@@ -92,7 +109,7 @@ def push(branch: str | None = None, dry_run: bool = False) -> None:
             f"Refusing to push a different branch ({target}) from active branch ({active})."
         )
     run(
-        ["git", "push", "--set-upstream", "origin", f"HEAD:refs/heads/{target}"],
+        ["git", "push", "--set-upstream", remote, f"HEAD:refs/heads/{target}"],
         dry_run=dry_run,
     )
 
@@ -102,6 +119,19 @@ def status() -> None:
     print(f"Branch: {current_branch() or '(detached HEAD)'}")
     run(["git", "status", "--short", "--branch"])
     print("Production publication: intentionally not automated by this helper.")
+
+
+def doctor(remote: str = "origin") -> None:
+    """Run read-only checks for the GitHub push path."""
+    url = verify_github_remote(remote)
+    print(f"Remote: {url}")
+    print(f"Branch: {current_branch() or '(detached HEAD)'}")
+    run(["git", "ls-remote", "--heads", remote])
+    if subprocess.run(["gh", "--version"], capture_output=True).returncode == 0:
+        run(["gh", "auth", "status"])
+    else:
+        print("GitHub CLI: not installed; Git may still use an SSH agent or credential helper.")
+    print("Doctor is read-only; it does not test a write or change credentials.")
 
 
 def release(message: str, *, push_after: bool, dry_run: bool = False) -> None:
@@ -121,11 +151,14 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--dry-run", action="store_true", help="Print actions without changing files or Git refs.")
     sub = p.add_subparsers(dest="command", required=True)
     sub.add_parser("status", help="Show branch and worktree status.")
+    d = sub.add_parser("doctor", help="Read-only check of the GitHub remote and authentication path.")
+    d.add_argument("--remote", default="origin", help="Git remote to inspect (default: origin).")
     sub.add_parser("validate", help="Run manifest, TypeScript, and production-build checks.")
     c = sub.add_parser("commit", help="Validate separately, then create an attributed local commit.")
     c.add_argument("-m", "--message", required=True, help="Commit subject.")
     pu = sub.add_parser("push", help="Push only the current feature branch; never a protected branch.")
     pu.add_argument("--branch", help="Optional explicit name; must match the current branch.")
+    pu.add_argument("--remote", default="origin", help="GitHub remote to push (default: origin).")
     r = sub.add_parser("release", help="Validate, commit pending changes, and optionally push the feature branch.")
     r.add_argument("-m", "--message", default="Update RMHH website", help="Commit subject when changes exist.")
     r.add_argument("--push", action="store_true", help="Push the current feature branch after validation and commit.")
@@ -137,12 +170,14 @@ def main() -> int:
     try:
         if args.command == "status":
             status()
+        elif args.command == "doctor":
+            doctor(args.remote)
         elif args.command == "validate":
             validate()
         elif args.command == "commit":
             commit(args.message, dry_run=args.dry_run)
         elif args.command == "push":
-            push(args.branch, dry_run=args.dry_run)
+            push(args.branch, args.remote, dry_run=args.dry_run)
         elif args.command == "release":
             release(args.message, push_after=args.push, dry_run=args.dry_run)
         return 0
