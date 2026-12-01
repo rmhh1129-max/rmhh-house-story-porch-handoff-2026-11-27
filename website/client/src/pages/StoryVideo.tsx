@@ -1,11 +1,17 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Film, Play } from "lucide-react";
-import { useLocation } from "wouter";
 
 const STORY_VIDEO = "/rmhh-cart-story.mp4";
 
 export default function StoryVideo() {
-  const [, setLocation] = useLocation();
+  const advanced = useRef(false);
+
+  const advanceToReadingRoom = () => {
+    if (advanced.current) return;
+    advanced.current = true;
+    // Replace the video entry so the forward reading flow cannot loop back to it.
+    window.location.replace("/page-two");
+  };
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -23,8 +29,15 @@ export default function StoryVideo() {
             src={STORY_VIDEO}
             controls
             autoPlay
+            muted
             playsInline
-            onEnded={() => setLocation("/page-two")}
+            onEnded={advanceToReadingRoom}
+            onTimeUpdate={(event) => {
+              const video = event.currentTarget;
+              if (Number.isFinite(video.duration) && video.duration > 0 && video.currentTime >= video.duration - 0.15) {
+                advanceToReadingRoom();
+              }
+            }}
           >
             Your browser does not support HTML video playback.
           </video>
